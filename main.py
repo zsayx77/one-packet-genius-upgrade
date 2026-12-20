@@ -16,8 +16,10 @@ def main() -> None:
     except OSError:
         out_dir = "output"
         os.makedirs(out_dir, exist_ok=True)
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 180, "entry must be 1-180 characters"
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+        fh.write(text)
 
 
 if __name__ == "__main__":
